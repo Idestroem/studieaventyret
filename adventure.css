@@ -1,0 +1,55 @@
+/* 3.2: shared adventure shell, subject palettes and accessible controls. */
+body:not(.portal-home){--world:#75dce9;--gold:#f3cd86;--scene:url('assets/backgrounds/knowledge-chamber.webp');min-height:100vh;background:linear-gradient(180deg,#090e25d9,#090e25f5),var(--scene) center/cover fixed;color:var(--ink)}
+body[data-subject=vasatiden]{--world:#f3cd86;--scene:url('assets/backgrounds/portal-world.webp')}
+body[data-theme=adventure]{--ink:#f6f3ff;--surface:#141b35;--card:#202b49;--soft:#253453;--soft-ink:#f5f2ff;--accent:#e8bc70;--read-bg:#ffe4a0;--read-ink:#241a32;--read-border:#fff0c2;--read-glow:#e8bc7055}
+body:not(.portal-home) .wrap{max-width:980px}
+body:not(.portal-home) header{background:linear-gradient(110deg,#10182df5,#272449e8);border:1px solid #bda16b;border-radius:20px;box-shadow:0 12px 40px #0005;text-align:center;padding:24px;color:#fff4db}
+.brand{font-family:Georgia,serif;color:#f5d28e;letter-spacing:.08em;font-weight:bold;text-shadow:0 0 15px #e9b65b55}
+body:not(.portal-home) header h1{font-family:Georgia,serif;font-size:clamp(28px,5vw,44px)}
+body:not(.portal-home) header .pill{background:#242d49;color:#ffe4a0;border:1px solid #92774c}
+body:not(.portal-home) footer{color:#d9def1}
+body:not(.portal-home) .panel,body:not(.portal-home) .settings-panel{border:1px solid #a68b60;box-shadow:0 12px 36px #0005;border-radius:20px;padding:clamp(16px,4vw,30px)}
+body:not(.portal-home) .tabs{gap:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+body:not(.portal-home) .tab{border:1px solid #92774c;background:#18223e;color:#f9e9c8;min-height:52px}
+body:not(.portal-home) .tab.active{background:linear-gradient(135deg,#795329,#3d2c40);border-color:#f5ce85;box-shadow:0 0 15px #e8bc7044;color:white}
+body:not(.portal-home) #studyArea>.secondary,body:not(.portal-home) .settings-toggle{background:#192440;color:#fff0d0;border:1px solid #a68b60}
+body[data-theme=adventure] .muted{color:#c1cce3}body[data-theme=adventure] .pill{background:#26334e;color:#ffe1a0}
+body[data-theme=adventure] .primary{background:linear-gradient(135deg,#ffe0a0,#c99348);color:#241b24;border:1px solid #ffdf9a;box-shadow:0 3px 14px #e8bc7033}
+body[data-theme=adventure] .secondary,body[data-theme=adventure] .theme-choice{border:1px solid #667b9c}
+body[data-theme=adventure] .answer,body[data-theme=adventure] .match-card{color:#f5f3ff;background:linear-gradient(120deg,#263451,#202841);border:1px solid #667b9c;line-height:1.55;min-height:58px}
+body[data-theme=adventure] .answer:hover,body[data-theme=adventure] .match-card:not(:disabled):hover{border-color:var(--world,#75dce9);box-shadow:0 0 14px #75dce933}
+body[data-theme=adventure] .answer.correct,body[data-theme=adventure] .match-card.matched{background:#164b3d;color:#e5fff2;border:2px solid #75e2aa}
+body[data-theme=adventure] .answer.wrong{background:#572d43;color:#fff1f4;border:2px solid #ff9aaf}
+body[data-theme=adventure] .match-card.selected,body[data-theme=adventure] .answer.selected{background:#3b4167;border:2px solid #f3cd86}
+body[data-theme=adventure] .feedback{background:#202d47;color:#f6f3ff;border-color:#e8bc70}
+body[data-theme=adventure] .progress{background:#303c58;border:1px solid #68748e;height:12px}body[data-theme=adventure] .progress>div{background:linear-gradient(90deg,#4fb9db,#f5d18a)}
+body[data-theme=adventure] textarea,body[data-theme=adventure] select{background:#202b49;color:#fff;border:1px solid #8494b0}
+body[data-theme=adventure] .match-note.error{color:#ffb1c2}body[data-theme=adventure] .match-note.success{color:#a1efc2}
+body[data-theme=adventure] .break-dialog{border:1px solid #e8bc70;box-shadow:0 0 50px #e8bc7040}body[data-theme=adventure] .break-overlay{background:#080b20dc}
+body[data-theme=adventure] .glitter-toast{background:#192440;color:#ffe4a0;border-color:#e8bc70}
+#quizContent h3,#examQuestion{font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.45;margin:22px 0 14px}#quizContent .answers{gap:12px}#quizContent .answer{font-size:1.08rem;padding:16px 18px}#quizContent .answer:disabled{cursor:default}
+#quizContent>h2{font-family:Georgia,serif;font-size:2rem}#quizContent>h2+ p{font-size:1.3rem}
+#activityButtons{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}#activityButtons button{min-height:54px}
+body[data-theme=adventure] .science-stage{background:#0d162d;border:1px solid #586c91;color:#f5f3ff}.science-stage .organ-gallery{min-height:230px}.science-stage .organ-art{height:220px}.science-stage svg{max-height:230px}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e8b44e;outline-offset:3px}button:disabled{cursor:default}.hidden{display:none!important}
+@media(max-width:540px){body:not(.portal-home) .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.match-grid{gap:8px}.match-card{padding:9px;font-size:.95rem;overflow-wrap:anywhere}.science-stage .organ-art{height:160px}.science-stage .organ-gallery{min-height:170px}#quizContent .answer{padding:13px}body:not(.portal-home){background-attachment:scroll}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 3.2.1: one illustration per activity; animate the illustrated organs. */
+.organ-art.organ-heart{animation:beat .86s infinite;transform-origin:center}
+.step-1 .organ-heart{animation-duration:.6s}.step-2 .organ-heart{animation-duration:.43s}
+.organ-art.organ-lungs{animation:breathe 3s ease-in-out infinite;transform-origin:center}
+.stage-3 .organ-art{animation:cells 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.organ-art{animation:none!important}}
+
+/* 3.2.2: interactive digestive model */
+.science-stage.stage-2 svg{max-height:420px;width:100%;height:auto}.food-active{filter:url(#foodGlow);stroke:#ffd68b;stroke-width:3px}.food-active:not([fill="url(#stomach)"]){stroke-width:12px}.food-6.food-active{stroke-width:19px}#foodDot{animation:foodPulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes foodPulse{50%{transform:scale(1.35)}}
+
+/* 3.2.3: urinary system */
+.science-stage.stage-4.step-2 svg{max-height:420px;width:100%;height:auto}
+.renal-left{animation:renalLeft 3s linear infinite}.renal-right{animation:renalRight 3s linear infinite;animation-delay:-1.5s}
+@keyframes renalLeft{0%{transform:translate(0,0)}50%{transform:translate(13px,55px)}100%{transform:translate(33px,118px)}}
+@keyframes renalRight{0%{transform:translate(0,0)}50%{transform:translate(-13px,55px)}100%{transform:translate(-33px,118px)}}
+@media(prefers-reduced-motion:reduce){.renal-particle{animation:none!important}}
+
+.science-stage .organ-gallery{min-height:0;padding:8px}.science-stage .organ-art{height:auto;width:auto;max-width:100%;max-height:340px;mix-blend-mode:normal;border-radius:12px}.portal-home .world-card img{object-fit:contain;background:#10152c}@media(max-width:540px){.science-stage .organ-art{max-height:230px}}
